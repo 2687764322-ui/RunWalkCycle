@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiApp1.WeeklyStatsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#DCDCDC"
+    Title="Weekly Stats">
+
+    <Grid>
+        <Border
+            WidthRequest="400"
+            HeightRequest="760"
+            Stroke="Black"
+            StrokeThickness="3"
+            StrokeShape="RoundRectangle 35"
+            BackgroundColor="#F5F5F5"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Padding="0">
+
+            <Grid RowDefinitions="90,3,200,3,370,3,80">
+
+                <!-- Header -->
+                <Grid
+                    Grid.Row="0"
+                    Padding="15,10,15,10"
+                    ColumnDefinitions="80,*">
+
+                    <Frame
+                        HeightRequest="60"
+                        WidthRequest="60"
+                        CornerRadius="30"
+                        BorderColor="Black"
+                        BackgroundColor="Transparent"
+                        HasShadow="False"
+                        Padding="0"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center">
+
+                        <Label
+                            Text="👤"
+                            FontSize="28"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            HorizontalTextAlignment="Center"
+                            VerticalTextAlignment="Center" />
+                    </Frame>
+
+                    <Label
+                        Grid.Column="1"
+                        Text="Weekly Stats"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center"
+                        Margin="10,0,0,0" />
+                </Grid>
+
+                <!-- Divider -->
+                <BoxView
+                    Grid.Row="1"
+                    HeightRequest="3"
+                    Color="Black" />
+
+                <!-- Summary Info -->
+                <VerticalStackLayout
+                    Grid.Row="2"
+                    Padding="20,18,20,10"
+                    Spacing="22">
+
+                    <Label
+                        Text="Total Distance :             02.45 km"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="Black" />
+
+                    <Label
+                        Text="Total Time :                    18.32 min"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="Black" />
+
+                    <Label
+                        Text="Favorite Activities :       Run"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="Black" />
+                </VerticalStackLayout>
+
+                <!-- Divider -->
+                <BoxView
+                    Grid.Row="3"
+                    HeightRequest="3"
+                    Color="Black"
+                    Margin="15,0,15,0" />
+
+                <!-- Weekly Progress -->
+                <VerticalStackLayout
+                    Grid.Row="4"
+                    Padding="20,18,20,10"
+                    Spacing="18">
+
+                    <Label
+                        Text="Weekly Progress"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        TextColor="Black" />
+
+                    <BoxView HeightRequest="30" Opacity="0"/>
+
+                    <!-- Fake Chart Area -->
+                    <Grid
+                        HeightRequest="190"
+                        RowDefinitions="*,Auto"
+                        ColumnDefinitions="Auto,*">
+
+                        <!-- Y labels -->
+                        <VerticalStackLayout
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Spacing="20"
+                            VerticalOptions="Fill"
+                            HorizontalOptions="Center"
+                            Margin="0,20,8,0">
+
+                            <Label Text="10 km" FontSize="14" TextColor="#666666" />
+                            <Label Text="8 km" FontSize="14" TextColor="#666666" />
+                            <Label Text="6 km" FontSize="14" TextColor="#666666" />
+                            <Label Text="2 km" FontSize="14" TextColor="#666666" />
+                            <Label Text="0" FontSize="14" TextColor="#666666" />
+                        </VerticalStackLayout>
+
+                        <!-- Chart -->
+                        <Grid
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            ColumnDefinitions="*,*,*,*,*,*,*"
+                            ColumnSpacing="12"
+                            Margin="0,0,0,0">
+
+                            <!-- Horizontal lines -->
+                            <BoxView Grid.Row="0" 
+                                     Grid.ColumnSpan="7" 
+                                     HeightRequest="1" 
+                                     Color="#DDDDDD" 
+                                     VerticalOptions="Start" />
+                            <BoxView Grid.Row="1" 
+                                     Grid.ColumnSpan="7" 
+                                     HeightRequest="1" 
+                                     Color="#DDDDDD" 
+                                     VerticalOptions="Start" />
+                            <BoxView Grid.Row="2" 
+                                     Grid.ColumnSpan="7" 
+                                     HeightRequest="1" 
+                                     Color="#DDDDDD" 
+                                     VerticalOptions="Start"/>
+                            <BoxView Grid.Row="3" 
+                                     Grid.ColumnSpan="7" 
+                                     HeightRequest="1" 
+                                     Color="#DDDDDD" 
+                                     VerticalOptions="Start" />
+                            <BoxView Grid.Row="4" 
+                                     Grid.ColumnSpan="7" 
+                                     HeightRequest="1" 
+                                     Color="#DDDDDD" 
+                                     VerticalOptions="End" />
+
+                            <!-- Bars -->
+                            <BoxView Grid.Column="0" Color="#5A84D6" WidthRequest="28" HeightRequest="95" VerticalOptions="End" HorizontalOptions="Center" CornerRadius="4" />
+                            <BoxView Grid.Column="1" Color="#5A84D6" WidthRequest="28" HeightRequest="35" VerticalOptions="End" HorizontalOptions="Center" CornerRadius="4" />
+                            <BoxView Grid.Column="2" Color="#5A84D6" WidthRequest="28" HeightRequest="25" VerticalOptions="End" HorizontalOptions="Center" CornerRadius="4" />
+                            <BoxView Grid.Column="3" Color="#5A84D6" WidthRequest="28" HeightRequest="95" VerticalOptions="End" HorizontalOptions="Center" CornerRadius="4" />
+                            <BoxView Grid.Column="4" Color="#5A84D6" WidthRequest="28" HeightRequest="140" VerticalOptions="End" HorizontalOptions="Center" CornerRadius="4" />
+                            <BoxView Grid.Column="5" Color="#5A84D6" WidthRequest="28" HeightRequest="110" VerticalOptions="End" HorizontalOptions="Center" CornerRadius="4" />
+                            <BoxView Grid.Column="6" Color="#5A84D6" WidthRequest="28" HeightRequest="25" VerticalOptions="End" HorizontalOptions="Center" CornerRadius="4" />
+                        </Grid>
+
+                        <!-- X labels -->
+                        <Grid
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            ColumnDefinitions="*,*,*,*,*,*,*"
+                            ColumnSpacing="12"
+                            Margin="0,0,0,10">
+
+                            <Label Grid.Column="0" Text="M" FontSize="14" TextColor="#666666" HorizontalTextAlignment="Center" />
+                            <Label Grid.Column="1" Text="T" FontSize="14" TextColor="#666666" HorizontalTextAlignment="Center" />
+                            <Label Grid.Column="2" Text="W" FontSize="14" TextColor="#666666" HorizontalTextAlignment="Center" />
+                            <Label Grid.Column="3" Text="T" FontSize="14" TextColor="#666666" HorizontalTextAlignment="Center" />
+                            <Label Grid.Column="4" Text="F" FontSize="14" TextColor="#666666" HorizontalTextAlignment="Center" />
+                            <Label Grid.Column="5" Text="S" FontSize="14" TextColor="#666666" HorizontalTextAlignment="Center" />
+                            <Label Grid.Column="6" Text="S" FontSize="14" TextColor="#666666" HorizontalTextAlignment="Center" />
+                        </Grid>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Divider -->
+                <BoxView
+                    Grid.Row="5"
+                    HeightRequest="3"
+                    Color="Black" />
+
+                <!-- Bottom Nav -->
+                <Grid
+                    Grid.Row="6"
+                    Padding="16,8,16,8"
+                    ColumnDefinitions="*,*,*"
+                    ColumnSpacing="10">
+
+                    <Button
+                        Grid.Column="0"
+                        Text="RUN"
+                        BackgroundColor="White"
+                        TextColor="Black"
+                        FontAttributes="Bold"
+                        CornerRadius="28"
+                        BorderColor="Black"
+                        BorderWidth="2"
+                        HeightRequest="48"
+                        WidthRequest="95"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Clicked="RunButton_Clicked" />
+
+                    <Button
+                        Grid.Column="1"
+                        Text="WALK"
+                        BackgroundColor="White"
+                        TextColor="Black"
+                        FontAttributes="Bold"
+                        CornerRadius="28"
+                        BorderColor="Black"
+                        BorderWidth="2"
+                        HeightRequest="48"
+                        WidthRequest="95"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Clicked="WalkButton_Clicked" />
+
+                    <Button
+                        Grid.Column="2"
+                        Text="CYCLE"
+                        BackgroundColor="White"
+                        TextColor="Black"
+                        FontAttributes="Bold"
+                        CornerRadius="28"
+                        BorderColor="Black"
+                        BorderWidth="2"
+                        HeightRequest="48"
+                        WidthRequest="95"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Clicked="CycleButton_Clicked" />
+                </Grid>
+
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiApp1.RunSummary"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#DCDCDC"
+    Title="Activity Summary">
+
+    <Grid>
+        <!-- 手机边框 -->
+        <Border
+            WidthRequest="400"
+            HeightRequest="760"
+            Stroke="Black"
+            StrokeThickness="3"
+            StrokeShape="RoundRectangle 35"
+            BackgroundColor="#F5F5F5"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Padding="0">
+
+            <Grid RowDefinitions="90,3,55,240,260,3,85">
+
+    <!-- 顶部标题栏 -->
+    <Grid
+        Grid.Row="0"
+        Padding="15,10,15,10"
+        ColumnDefinitions="80,*">
+
+        <Frame
+            HeightRequest="60"
+            WidthRequest="60"
+            CornerRadius="30"
+            BorderColor="Black"
+            BackgroundColor="Transparent"
+            HasShadow="False"
+            Padding="0"
+            HorizontalOptions="Start"
+            VerticalOptions="Center">
+
+            <Label
+                Text="👤"
+                FontSize="28"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="Center" />
+        </Frame>
+
+        <Label
+            Grid.Column="1"
+            Text="Activity Summary"
+            FontSize="22"
+            FontAttributes="Bold"
+            TextColor="Black"
+            HorizontalOptions="Center"
+            VerticalOptions="Center" />
+    </Grid>
+
+    <!-- 分隔线 -->
+    <BoxView
+        Grid.Row="1"
+        HeightRequest="3"
+        Color="Black" />
+
+    <!-- 完成标题 -->
+    <Label
+        Grid.Row="2"
+        Text="Run Completed !"
+        FontSize="20"
+        FontAttributes="Bold"
+        TextColor="Black"
+        HorizontalOptions="Center"
+        VerticalOptions="Center" />
+
+    <!-- 地图图片 -->
+    <Image
+        Grid.Row="3"
+        Source="map2.png"
+        Aspect="AspectFit"
+        Margin="25,0,25,0" />
+
+    <!-- 数据区 -->
+    <VerticalStackLayout
+        Grid.Row="4"
+        Padding="18,10,18,10"
+        Spacing="12">
+
+        <Grid ColumnDefinitions="Auto,*">
+            <Label
+                Text="Time :"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="Black" />
+            <Label
+                Grid.Column="1"
+                Text="18.32 min"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="Black"
+                HorizontalTextAlignment="End" />
+        </Grid>
+
+        <Grid ColumnDefinitions="Auto,*">
+            <Label
+                Text="Distance :"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="Black" />
+            <Label
+                Grid.Column="1"
+                Text="02.45 km"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="Black"
+                HorizontalTextAlignment="End" />
+        </Grid>
+
+        <Grid ColumnDefinitions="Auto,*">
+            <Label
+                Text="Avg Pace :"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="Black" />
+            <Label
+                Grid.Column="1"
+                Text="08.02 min/km"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="Black"
+                HorizontalTextAlignment="End" />
+        </Grid>
+
+        <Grid ColumnDefinitions="Auto,*">
+            <Label
+                Text="Date :"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="Black" />
+            <Label
+                Grid.Column="1"
+                Text="Feb 5, 2026"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="Black"
+                HorizontalTextAlignment="End" />
+        </Grid>
+
+        <Button
+            x:Name="SaveButton"
+            Text="SAVE!"
+            BackgroundColor="#B9DBFF"
+            TextColor="Black"
+            FontSize="18"
+            FontAttributes="Bold"
+            CornerRadius="14"
+            HeightRequest="50"
+            WidthRequest="180"
+            HorizontalOptions="Center"
+            Margin="0,8,0,0"
+            Clicked="SaveButton_Clicked" />
+    </VerticalStackLayout>
+
+    <!-- 底部分隔线 -->
+    <BoxView
+        Grid.Row="5"
+        HeightRequest="3"
+        Color="Black" />
+
+    <!-- 底部导航 -->
+    <Grid
+        Grid.Row="6"
+        Padding="16,8,16,8"
+        ColumnDefinitions="*,*,*"
+        ColumnSpacing="10">
+
+        <Button
+            Grid.Column="0"
+            Text="RUN"
+            BackgroundColor="#B9DBFF"
+            TextColor="Black"
+            FontAttributes="Bold"
+            CornerRadius="28"
+            HeightRequest="48"
+            WidthRequest="95"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Clicked="RunButton_Clicked" />
+
+        <Button
+            Grid.Column="1"
+            Text="WALK"
+            BackgroundColor="White"
+            TextColor="Black"
+            FontAttributes="Bold"
+            CornerRadius="28"
+            HeightRequest="48"
+            WidthRequest="95"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Clicked="WalkButton_Clicked" />
+
+        <Button
+            Grid.Column="2"
+            Text="CYCLE"
+            BackgroundColor="White"
+            TextColor="Black"
+            FontAttributes="Bold"
+            CornerRadius="28"
+            HeightRequest="48"
+            WidthRequest="95"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Clicked="CycleButton_Clicked" />
+    </Grid>
+
+</Grid>
+        </Border>
+    </Grid>
+</ContentPage>

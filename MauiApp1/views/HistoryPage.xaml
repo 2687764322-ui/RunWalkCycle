@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiApp1.HistoryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#DCDCDC"
+    Title="History">
+
+    <Grid>
+        <Border
+            WidthRequest="400"
+            HeightRequest="760"
+            Stroke="Black"
+            StrokeThickness="3"
+            StrokeShape="RoundRectangle 35"
+            BackgroundColor="#F5F5F5"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Padding="0">
+
+            <Grid RowDefinitions="90,3,50,*,3,80">
+
+                <!-- Header -->
+                <Grid
+                    Grid.Row="0"
+                    Padding="15,10,15,10"
+                    ColumnDefinitions="80,*">
+
+                    <Frame
+                        HeightRequest="60"
+                        WidthRequest="60"
+                        CornerRadius="30"
+                        BorderColor="Black"
+                        BackgroundColor="Transparent"
+                        HasShadow="False"
+                        Padding="0"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center">
+
+                        <Label
+                            Text="👤"
+                            FontSize="28"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            HorizontalTextAlignment="Center"
+                            VerticalTextAlignment="Center" />
+                    </Frame>
+
+                    <Label
+                        Grid.Column="1"
+                        Text="History"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        TextColor="Black"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center"
+                        Margin="10,0,0,0" />
+                </Grid>
+
+                <!-- Divider -->
+                <BoxView
+                    Grid.Row="1"
+                    HeightRequest="3"
+                    Color="Black" />
+
+                <!-- Date -->
+                <Label
+                    Grid.Row="2"
+                    Text="Feb 5, 2026"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    TextColor="Black"
+                    Margin="20,10,0,0"
+                    VerticalOptions="Start" />
+
+                <!-- History Cards -->
+                <ScrollView Grid.Row="3">
+                    <VerticalStackLayout Padding="18,10,18,10" Spacing="14">
+
+                        <!-- Run Card -->
+                        <Border
+                            Stroke="Black"
+                            StrokeThickness="2"
+                            StrokeShape="RoundRectangle 28"
+                            BackgroundColor="White"
+                            Padding="16">
+
+                            <Grid ColumnDefinitions="100,*" ColumnSpacing="16">
+
+                                <Border
+                                    HeightRequest="92"
+                                    WidthRequest="92"
+                                    BackgroundColor="#F2F2F2"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center">
+
+                                    <Image Source="run.png"
+                                        WidthRequest="60"
+                                        HeightRequest="60"
+                                        VerticalOptions="Center"/>
+                                </Border>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                    <Label
+                                        Text="Run"
+                                        FontSize="22"
+                                        FontAttributes="Bold"
+                                        TextColor="Black" />
+                                    <Label
+                                        Text="02.45 km"
+                                        FontSize="22"
+                                        FontAttributes="Bold"
+                                        TextColor="Black" />
+                                    <Label
+                                        Text="18.32 min"
+                                        FontSize="22"
+                                        FontAttributes="Bold"
+                                        TextColor="Black" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+
+                        <!-- Walk Card -->
+                        <Border
+                            Stroke="Black"
+                            StrokeThickness="2"
+                            StrokeShape="RoundRectangle 28"
+                            BackgroundColor="White"
+                            Padding="16">
+
+                            <Grid ColumnDefinitions="100,*" ColumnSpacing="16">
+
+                                <Border
+                                    HeightRequest="92"
+                                    WidthRequest="92"
+                                    BackgroundColor="#F2F2F2"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center">
+
+                                    <Image Source="walk.png"
+                                        WidthRequest="80"
+                                        HeightRequest="80"
+                                        VerticalOptions="Center"/>
+                                </Border>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                    <Label
+                                        Text="Walk"
+                                        FontSize="22"
+                                        FontAttributes="Bold"
+                                        TextColor="Black" />
+                                    <Label
+                                        Text="00.00 km"
+                                        FontSize="22"
+                                        FontAttributes="Bold"
+                                        TextColor="Black" />
+                                    <Label
+                                        Text="00.00 min"
+                                        FontSize="22"
+                                        FontAttributes="Bold"
+                                        TextColor="Black" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+
+                        <!-- Cycle Card -->
+                        <Border
+                            Stroke="Black"
+                            StrokeThickness="2"
+                            StrokeShape="RoundRectangle 28"
+                            BackgroundColor="White"
+                            Padding="16">
+
+                            <Grid ColumnDefinitions="100,*" ColumnSpacing="16">
+
+                                <Border
+                                    HeightRequest="92"
+                                    WidthRequest="92"
+                                    BackgroundColor="#F2F2F2"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center">
+
+                                    <Image Source="cycle.png"
+                                        WidthRequest="60"
+                                        HeightRequest="60"
+                                        VerticalOptions="Center"/>
+                                </Border>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                    <Label
+                                        Text="Cycle"
+                                        FontSize="22"
+                                        FontAttributes="Bold"
+                                        TextColor="Black" />
+                                    <Label
+                                        Text="00.00 km"
+                                        FontSize="22"
+                                        FontAttributes="Bold"
+                                        TextColor="Black" />
+                                    <Label
+                                        Text="00.00 min"
+                                        FontSize="22"
+                                        FontAttributes="Bold"
+                                        TextColor="Black" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </ScrollView>
+
+                <!-- Bottom Divider -->
+                <BoxView
+                    Grid.Row="4"
+                    HeightRequest="3"
+                    Color="Black" />
+
+                <!-- Bottom Nav -->
+                <Grid
+                    Grid.Row="5"
+                    Padding="16,8,16,8"
+                    ColumnDefinitions="*,*,*"
+                    ColumnSpacing="10">
+
+                    <Button
+                        Grid.Column="0"
+                        Text="RUN"
+                        BackgroundColor="White"
+                        TextColor="Black"
+                        FontAttributes="Bold"
+                        CornerRadius="28"
+                        BorderColor="Black"
+                        BorderWidth="2"
+                        HeightRequest="48"
+                        WidthRequest="95"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Clicked="RunButton_Clicked" />
+
+                    <Button
+                        Grid.Column="1"
+                        Text="WALK"
+                        BackgroundColor="White"
+                        TextColor="Black"
+                        FontAttributes="Bold"
+                        CornerRadius="28"
+                        BorderColor="Black"
+                        BorderWidth="2"
+                        HeightRequest="48"
+                        WidthRequest="95"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Clicked="WalkButton_Clicked" />
+
+                    <Button
+                        Grid.Column="2"
+                        Text="CYCLE"
+                        BackgroundColor="White"
+                        TextColor="Black"
+                        FontAttributes="Bold"
+                        CornerRadius="28"
+                        BorderColor="Black"
+                        BorderWidth="2"
+                        HeightRequest="48"
+                        WidthRequest="95"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Clicked="CycleButton_Clicked" />
+                </Grid>
+
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>
