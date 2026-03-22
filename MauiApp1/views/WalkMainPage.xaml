@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
-    x:Class="MauiApp1.WalkPage"
+    x:Class="MauiApp1.WalkMainPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiApp1"
     BackgroundColor="#DCDCDC"
     Title="RunWalkCycle">
 
@@ -23,38 +24,11 @@
 			<Grid RowDefinitions="90,3,320,260,3,90">
 
 				<!-- 顶部 -->
-				<Grid Grid.Row="0" Padding="15,10,15,10" ColumnDefinitions="80,*">
-					<Frame
-                        HeightRequest="60"
-                        WidthRequest="60"
-                        CornerRadius="30"
-                        BorderColor="Black"
-                        BackgroundColor="Transparent"
-                        HasShadow="False"
-                        Padding="0"
-                        HorizontalOptions="Start"
-                        VerticalOptions="Center">
+                <local:AppHeader
+                    Grid.Row="0"
+                    TitleText="Hello !" />
 
-						<Label
-                            Text="👤"
-                            FontSize="28"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center"
-                            HorizontalTextAlignment="Center"
-                            VerticalTextAlignment="Center" />
-					</Frame>
-
-					<Label
-                        Grid.Column="1"
-                        Text="Hello !"
-                        FontSize="26"
-                        FontAttributes="Bold"
-                        TextColor="Black"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center" />
-				</Grid>
-
-				<!-- 分隔线1 -->
+                <!-- 分隔线1 -->
 				<BoxView
                     Grid.Row="1"
                     HeightRequest="3"

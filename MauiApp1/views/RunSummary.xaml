@@ -3,6 +3,7 @@
     x:Class="MauiApp1.RunSummary"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiApp1"
     BackgroundColor="#DCDCDC"
     Title="Activity Summary">
 
@@ -22,42 +23,12 @@
             <Grid RowDefinitions="90,3,55,240,260,3,85">
 
     <!-- 顶部标题栏 -->
-    <Grid
-        Grid.Row="0"
-        Padding="15,10,15,10"
-        ColumnDefinitions="80,*">
+                <local:AppHeader
+    Grid.Row="0"
+    TitleText="Activity Summary"
+    IsSummaryPage="True" />
 
-        <Frame
-            HeightRequest="60"
-            WidthRequest="60"
-            CornerRadius="30"
-            BorderColor="Black"
-            BackgroundColor="Transparent"
-            HasShadow="False"
-            Padding="0"
-            HorizontalOptions="Start"
-            VerticalOptions="Center">
-
-            <Label
-                Text="👤"
-                FontSize="28"
-                HorizontalOptions="Center"
-                VerticalOptions="Center"
-                HorizontalTextAlignment="Center"
-                VerticalTextAlignment="Center" />
-        </Frame>
-
-        <Label
-            Grid.Column="1"
-            Text="Activity Summary"
-            FontSize="22"
-            FontAttributes="Bold"
-            TextColor="Black"
-            HorizontalOptions="Center"
-            VerticalOptions="Center" />
-    </Grid>
-
-    <!-- 分隔线 -->
+                <!-- 分隔线 -->
     <BoxView
         Grid.Row="1"
         HeightRequest="3"
@@ -86,22 +57,24 @@
         Padding="18,10,18,10"
         Spacing="12">
 
-        <Grid ColumnDefinitions="Auto,*">
-            <Label
-                Text="Time :"
-                FontSize="20"
-                FontAttributes="Bold"
-                TextColor="Black" />
-            <Label
-                Grid.Column="1"
-                Text="18.32 min"
-                FontSize="20"
-                FontAttributes="Bold"
-                TextColor="Black"
-                HorizontalTextAlignment="End" />
-        </Grid>
+    <Grid ColumnDefinitions="Auto,*">
+                        <Label
+        Text="Time :"
+        FontSize="20"
+        FontAttributes="Bold"
+        TextColor="Black" />
 
-        <Grid ColumnDefinitions="Auto,*">
+                        <Label
+        x:Name="TimeValueLabel"
+        Grid.Column="1"
+        Text="00:00 min"
+        FontSize="20"
+        FontAttributes="Bold"
+        TextColor="Black"
+        HorizontalTextAlignment="End" />
+    </Grid>
+
+    <Grid ColumnDefinitions="Auto,*">
             <Label
                 Text="Distance :"
                 FontSize="20"
@@ -114,9 +87,9 @@
                 FontAttributes="Bold"
                 TextColor="Black"
                 HorizontalTextAlignment="End" />
-        </Grid>
+    </Grid>
 
-        <Grid ColumnDefinitions="Auto,*">
+    <Grid ColumnDefinitions="Auto,*">
             <Label
                 Text="Avg Pace :"
                 FontSize="20"
@@ -129,24 +102,25 @@
                 FontAttributes="Bold"
                 TextColor="Black"
                 HorizontalTextAlignment="End" />
-        </Grid>
+    </Grid>
 
-        <Grid ColumnDefinitions="Auto,*">
+    <Grid ColumnDefinitions="Auto,*">
             <Label
                 Text="Date :"
                 FontSize="20"
                 FontAttributes="Bold"
                 TextColor="Black" />
             <Label
+                x:Name="DateValueLabel"
                 Grid.Column="1"
                 Text="Feb 5, 2026"
                 FontSize="20"
                 FontAttributes="Bold"
                 TextColor="Black"
                 HorizontalTextAlignment="End" />
-        </Grid>
+    </Grid>
 
-        <Button
+    <Button
             x:Name="SaveButton"
             Text="SAVE!"
             BackgroundColor="#B9DBFF"

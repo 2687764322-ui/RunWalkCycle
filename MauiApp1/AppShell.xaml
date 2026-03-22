@@ -4,11 +4,27 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:MauiApp1"
-    Title="MauiApp1">
+    Shell.FlyoutBehavior="Disabled">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:CycleSummary}"
-        Route="MainPage" />
+    <TabBar>
+        <ShellContent
+            Title="Run"
+            Route="RunMainPage"
+            ContentTemplate="{DataTemplate local:RunMainPage}" />
 
+        <ShellContent
+            Title="Walk"
+            Route="WalkMainPage"
+            ContentTemplate="{DataTemplate local:WalkMainPage}" />
+
+        <ShellContent
+            Title="Cycle"
+            Route="CycleMainPage"
+            ContentTemplate="{DataTemplate local:CycleMainPage}" />
+
+        <ShellContent
+            Title="Profile"
+            Route="ProfilePage"
+            ContentTemplate="{DataTemplate local:ProfilePage}" />
+    </TabBar>
 </Shell>

@@ -9,16 +9,16 @@ public partial class WeeklyStatsPage : ContentPage
 
     private async void RunButton_Clicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Run", "Run mode selected.", "OK");
+        await Shell.Current.GoToAsync("//RunMainPage");
     }
 
     private async void WalkButton_Clicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Walk", "Walk mode selected.", "OK");
+        await Shell.Current.GoToAsync("//WalkMainPage");
     }
 
     private async void CycleButton_Clicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Cycle", "Cycle mode selected.", "OK");
+        await Shell.Current.GoToAsync("//CycleMainPage");
     }
 }

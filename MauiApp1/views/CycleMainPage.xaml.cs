@@ -9,21 +9,21 @@ public partial class CycleMainPage : ContentPage
 
     private async void StartButton_Clicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Start", "Cycle activity started.", "OK");
+        await Shell.Current.GoToAsync(nameof(CycleTracking));
     }
 
     private async void RunButton_Clicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Run", "Go to Run page.", "OK");
+        await Shell.Current.GoToAsync("//RunMainPage");
     }
 
     private async void WalkButton_Clicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Walk", "Go to Walk page.", "OK");
+        await Shell.Current.GoToAsync("//WalkMainPage");
     }
 
     private async void CycleButton_Clicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Cycle", "You are already on Cycle page.", "OK");
+        await Shell.Current.GoToAsync("//CycleMainPage");
     }
 }

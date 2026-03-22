@@ -3,6 +3,7 @@
     x:Class="MauiApp1.HistoryPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	xmlns:local="clr-namespace:MauiApp1"
     BackgroundColor="#DCDCDC"
     Title="History">
 
@@ -21,41 +22,9 @@
             <Grid RowDefinitions="90,3,50,*,3,80">
 
                 <!-- Header -->
-                <Grid
+                <local:AppHeader
                     Grid.Row="0"
-                    Padding="15,10,15,10"
-                    ColumnDefinitions="80,*">
-
-                    <Frame
-                        HeightRequest="60"
-                        WidthRequest="60"
-                        CornerRadius="30"
-                        BorderColor="Black"
-                        BackgroundColor="Transparent"
-                        HasShadow="False"
-                        Padding="0"
-                        HorizontalOptions="Start"
-                        VerticalOptions="Center">
-
-                        <Label
-                            Text="👤"
-                            FontSize="28"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center"
-                            HorizontalTextAlignment="Center"
-                            VerticalTextAlignment="Center" />
-                    </Frame>
-
-                    <Label
-                        Grid.Column="1"
-                        Text="History"
-                        FontSize="24"
-                        FontAttributes="Bold"
-                        TextColor="Black"
-                        HorizontalOptions="Start"
-                        VerticalOptions="Center"
-                        Margin="10,0,0,0" />
-                </Grid>
+                    TitleText="History" />
 
                 <!-- Divider -->
                 <BoxView
@@ -64,14 +33,27 @@
                     Color="Black" />
 
                 <!-- Date -->
-                <Label
+                <Grid
                     Grid.Row="2"
-                    Text="Feb 5, 2026"
+                    Padding="20,10,20,10"
+                    ColumnDefinitions="Auto,*"
+                    ColumnSpacing="10">
+
+                <Label
+                    Text="Date:"
                     FontSize="18"
                     FontAttributes="Bold"
                     TextColor="Black"
-                    Margin="20,10,0,0"
-                    VerticalOptions="Start" />
+                    VerticalOptions="Center" />
+
+                <DatePicker
+                    x:Name="HistoryDatePicker"
+                    Grid.Column="1"
+                    Format="dd/MM/yyyy"
+                    DateSelected="HistoryDatePicker_DateSelected"
+                    BackgroundColor="White"
+                    TextColor="Black" />
+                </Grid>
 
                 <!-- History Cards -->
                 <ScrollView Grid.Row="3">
@@ -114,8 +96,9 @@
                                         FontAttributes="Bold"
                                         TextColor="Black" />
                                     <Label
-                                        Text="18.32 min"
-                                        FontSize="22"
+                                        x:Name="RunTimeLabel"
+                                        Text="00:00 min"
+                                        FontSize="18"
                                         FontAttributes="Bold"
                                         TextColor="Black" />
                                 </VerticalStackLayout>
@@ -159,8 +142,9 @@
                                         FontAttributes="Bold"
                                         TextColor="Black" />
                                     <Label
-                                        Text="00.00 min"
-                                        FontSize="22"
+                                        x:Name="WalkTimeLabel"
+                                        Text="00:00 min"
+                                        FontSize="18"
                                         FontAttributes="Bold"
                                         TextColor="Black" />
                                 </VerticalStackLayout>
@@ -204,8 +188,9 @@
                                         FontAttributes="Bold"
                                         TextColor="Black" />
                                     <Label
-                                        Text="00.00 min"
-                                        FontSize="22"
+                                        x:Name="CycleTimeLabel"
+                                        Text="00:00 min"
+                                        FontSize="18"
                                         FontAttributes="Bold"
                                         TextColor="Black" />
                                 </VerticalStackLayout>

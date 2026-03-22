@@ -3,8 +3,19 @@
     x:Class="MauiApp1.ProfilePage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiApp1"
     BackgroundColor="#DCDCDC"
     Title="Profile">
+
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="Black"/>
+        </Style>
+
+        <Style TargetType="Entry">
+            <Setter Property="TextColor" Value="Black"/>
+        </Style>
+    </ContentPage.Resources>
 
     <Grid>
         <Border
@@ -18,46 +29,14 @@
             VerticalOptions="Center"
             Padding="0">
 
-            <Grid RowDefinitions="90,3,410,177,3,80">
+            <Grid RowDefinitions="90,3,*,3,80">
 
                 <!-- Header -->
-                <Grid
+                <local:AppHeader
                     Grid.Row="0"
-                    Padding="15,10,15,10"
-                    ColumnDefinitions="80,*">
+                    TitleText="Profile" />
 
-                    <Frame
-                        HeightRequest="60"
-                        WidthRequest="60"
-                        CornerRadius="30"
-                        BorderColor="Black"
-                        BackgroundColor="Transparent"
-                        HasShadow="False"
-                        Padding="0"
-                        HorizontalOptions="Start"
-                        VerticalOptions="Center">
-
-                        <Label
-                            Text="👤"
-                            FontSize="28"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center"
-                            HorizontalTextAlignment="Center"
-                            VerticalTextAlignment="Center" />
-                    </Frame>
-
-                    <Label
-                        Grid.Column="1"
-                        Text="Profile"
-                        FontSize="24"
-                        FontAttributes="Bold"
-                        TextColor="Black"
-                        HorizontalOptions="Start"
-                        VerticalOptions="Center"
-                        Margin="10,0,0,0" />
-                </Grid>
-
-                <!-- Top Divider -->
+                <!-- Divider -->
                 <BoxView
                     Grid.Row="1"
                     HeightRequest="3"
@@ -65,79 +44,223 @@
 
                 <!-- Main Content -->
                 <ScrollView Grid.Row="2">
-                    <VerticalStackLayout Padding="18,18,18,18" Spacing="20">
+                    <VerticalStackLayout Padding="20,18,20,18" Spacing="18">
 
-                        <!-- Basic Info -->
-                        <VerticalStackLayout Spacing="10">
-                            <Label Text="Name:     ABC" FontSize="18" FontAttributes="Bold" TextColor="Black" />
-                            <Label Text="Gender:   Male" FontSize="18" FontAttributes="Bold" TextColor="Black" />
-                            <Label Text="Height:   175cm" FontSize="18" FontAttributes="Bold" TextColor="Black" />
-                            <Label Text="Weight:   65kg" FontSize="18" FontAttributes="Bold" TextColor="Black" />
-                            <Label Text="Date Of Birth: 2002.08.19" FontSize="18" FontAttributes="Bold" TextColor="Black" />
-                            <Label Text="Goal Weight :  63" FontSize="18" FontAttributes="Bold" TextColor="Black" />
+                        <!-- Name -->
+                        <Grid ColumnDefinitions="130,*" ColumnSpacing="10">
+                            <Label
+                                Text="Name:"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                VerticalOptions="Center" />
+                            <Entry
+                                Grid.Column="1"
+                                x:Name="NameEntry"
+                                Placeholder="Enter your name"
+                                FontSize="18"
+                                BackgroundColor="White"
+                                TextColor="Black" />
+                        </Grid>
+
+                        <!-- Gender -->
+                        <VerticalStackLayout Spacing="8">
+                            <Grid ColumnDefinitions="130,*" ColumnSpacing="10">
+                                <Label
+                                    Text="Gender:"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    VerticalOptions="Center" />
+
+                                <HorizontalStackLayout
+                                    Grid.Column="1"
+                                    Spacing="20"
+                                    VerticalOptions="Center">
+
+                                    <HorizontalStackLayout Spacing="6">
+                                        <RadioButton
+                                            x:Name="MaleRadio"
+                                            GroupName="GenderGroup"
+                                            CheckedChanged="GenderRadio_CheckedChanged" />
+                                        <Label
+                                            Text="Male"
+                                            FontSize="18"
+                                            VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+
+                                    <HorizontalStackLayout Spacing="6">
+                                        <RadioButton
+                                            x:Name="FemaleRadio"
+                                            GroupName="GenderGroup"
+                                            CheckedChanged="GenderRadio_CheckedChanged" />
+                                        <Label
+                                            Text="Female"
+                                            FontSize="18"
+                                            VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </HorizontalStackLayout>
+                            </Grid>
+
+                            <Label
+                                x:Name="GenderStatusLabel"
+                                Text="Selected: None"
+                                FontSize="16"
+                                TextColor="Gray"
+                                Margin="140,0,0,0" />
                         </VerticalStackLayout>
 
-                        <!-- Spacer -->
-                        <BoxView HeightRequest="10" Opacity="0" />
+                        <!-- Height -->
+                        <Grid ColumnDefinitions="130,*,Auto" ColumnSpacing="10">
+                            <Label
+                                Text="Height:"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                VerticalOptions="Center" />
+                            <Entry
+                                Grid.Column="1"
+                                x:Name="HeightEntry"
+                                Placeholder="0"
+                                Keyboard="Numeric"
+                                FontSize="18"
+                                BackgroundColor="White"
+                                TextColor="Black"
+                                TextChanged="NumberOnly_TextChanged" />
+                            <Label
+                                Grid.Column="2"
+                                Text="cm"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                VerticalOptions="Center" />
+                        </Grid>
+
+                        <!-- Weight -->
+                        <Grid ColumnDefinitions="130,*,Auto" ColumnSpacing="10">
+                            <Label
+                                Text="Weight:"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                VerticalOptions="Center" />
+                            <Entry
+                                Grid.Column="1"
+                                x:Name="WeightEntry"
+                                Placeholder="0"
+                                Keyboard="Numeric"
+                                FontSize="18"
+                                BackgroundColor="White"
+                                TextColor="Black"
+                                TextChanged="NumberOnly_TextChanged" />
+                            <Label
+                                Grid.Column="2"
+                                Text="kg"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                VerticalOptions="Center" />
+                        </Grid>
+
+                        <!-- Date of Birth -->
+                        <Grid ColumnDefinitions="130,*" ColumnSpacing="10">
+                            <Label
+                                Text="Date Of Birth:"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                VerticalOptions="Center" />
+                            <DatePicker
+                                Grid.Column="1"
+                                x:Name="DobPicker"
+                                Format="dd/MM/yyyy"
+                                FontSize="18"
+                                BackgroundColor="White"
+                                TextColor="Black" />
+                        </Grid>
+
+                        <!-- Goal Weight -->
+                        <Grid ColumnDefinitions="130,*,Auto" ColumnSpacing="10">
+                            <Label
+                                Text="Goal Weight:"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                VerticalOptions="Center" />
+                            <Entry
+                                Grid.Column="1"
+                                x:Name="GoalWeightEntry"
+                                Placeholder="0"
+                                Keyboard="Numeric"
+                                FontSize="18"
+                                BackgroundColor="White"
+                                TextColor="Black"
+                                TextChanged="NumberOnly_TextChanged" />
+                            <Label
+                                Grid.Column="2"
+                                Text="kg"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                VerticalOptions="Center" />
+                        </Grid>
 
                         <!-- Personal Best -->
-                        <VerticalStackLayout Spacing="10">
+                        <VerticalStackLayout Margin="0,25,0,0" Spacing="10">
                             <Label
                                 Text="Personal Best"
+                                FontSize="22"
+                                FontAttributes="Bold" />
+
+                            <Label
+                                Text="Time : 18.32 min"
+                                FontSize="18"
+                                FontAttributes="Bold" />
+
+                            <Label
+                                Text="Distance : 02.45 km"
+                                FontSize="18"
+                                FontAttributes="Bold" />
+
+                            <Label
+                                Text="Avg pace : 08.02 min/km"
+                                FontSize="18"
+                                FontAttributes="Bold" />
+                        </VerticalStackLayout>
+
+                        <!-- Buttons -->
+                        <VerticalStackLayout Margin="0,25,0,0" Spacing="16">
+
+                            <Button
+                                x:Name="HistoryButton"
+                                Text="History"
+                                BackgroundColor="#0A9400"
+                                TextColor="Black"
                                 FontSize="20"
                                 FontAttributes="Bold"
-                                TextColor="Black" />
+                                CornerRadius="28"
+                                BorderColor="Black"
+                                BorderWidth="2"
+                                HeightRequest="65"
+                                Clicked="HistoryButton_Clicked" />
 
-                            <Label Text="Time : 18.32 min" FontSize="18" FontAttributes="Bold" TextColor="Black" />
-                            <Label Text="Distance :  02.45 km" FontSize="18" FontAttributes="Bold" TextColor="Black" />
-                            <Label Text="Avg pace :  08.02 min/km" FontSize="18" FontAttributes="Bold" TextColor="Black" />
+                            <Button
+                                x:Name="WeeklyStatsButton"
+                                Text="Weekly Stats"
+                                BackgroundColor="Yellow"
+                                TextColor="Black"
+                                FontSize="20"
+                                FontAttributes="Bold"
+                                CornerRadius="28"
+                                BorderColor="Black"
+                                BorderWidth="2"
+                                HeightRequest="65"
+                                Clicked="WeeklyStatsButton_Clicked" />
                         </VerticalStackLayout>
+
                     </VerticalStackLayout>
                 </ScrollView>
 
-                <!-- Middle Buttons -->
-                <VerticalStackLayout
-                    Grid.Row="3"
-                    Padding="18,10,18,10"
-                    Spacing="16"
-                    VerticalOptions="Center">
-
-                    <Button
-                        x:Name="HistoryButton"
-                        Text="History"
-                        BackgroundColor="Green"
-                        TextColor="Black"
-                        FontSize="22"
-                        FontAttributes="Bold"
-                        CornerRadius="24"
-                        BorderColor="Black"
-                        BorderWidth="2"
-                        HeightRequest="72"
-                        Clicked="HistoryButton_Clicked" />
-
-                    <Button
-                        x:Name="WeeklyStatsButton"
-                        Text="Weekly Stats"
-                        BackgroundColor="Yellow"
-                        TextColor="Black"
-                        FontSize="22"
-                        FontAttributes="Bold"
-                        CornerRadius="24"
-                        BorderColor="Black"
-                        BorderWidth="2"
-                        HeightRequest="72"
-                        Clicked="WeeklyStatsButton_Clicked" />
-                </VerticalStackLayout>
-
                 <!-- Bottom Divider -->
                 <BoxView
-                    Grid.Row="4"
+                    Grid.Row="3"
                     HeightRequest="3"
                     Color="Black" />
 
                 <!-- Bottom Nav -->
                 <Grid
-                    Grid.Row="5"
+                    Grid.Row="4"
                     Padding="16,8,16,8"
                     ColumnDefinitions="*,*,*"
                     ColumnSpacing="10">

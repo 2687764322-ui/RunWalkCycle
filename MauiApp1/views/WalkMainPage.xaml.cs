@@ -1,29 +1,29 @@
 ﻿namespace MauiApp1;
 
-public partial class WalkPage : ContentPage
+public partial class WalkMainPage : ContentPage
 {
-    public WalkPage()
+    public WalkMainPage()
     {
         InitializeComponent();
     }
 
     private async void StartButton_Clicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Start", "Walk activity started.", "OK");
+        await Shell.Current.GoToAsync(nameof(WalkTracking));
     }
 
     private async void RunButton_Clicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Run", "Go to Run page.", "OK");
+        await Shell.Current.GoToAsync("//RunMainPage");
     }
 
     private async void WalkButton_Clicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Walk", "You are already on Walk page.", "OK");
+        await Shell.Current.GoToAsync("//WalkMainPage");
     }
 
     private async void CycleButton_Clicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Cycle", "Go to Cycle page.", "OK");
+        await Shell.Current.GoToAsync("//CycleMainPage");
     }
 }
