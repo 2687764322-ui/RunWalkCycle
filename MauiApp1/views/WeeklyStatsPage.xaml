@@ -3,21 +3,12 @@
     x:Class="MauiApp1.WeeklyStatsPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-	xmlns:local="clr-namespace:MauiApp1"
-    BackgroundColor="#DCDCDC"
+    xmlns:local="clr-namespace:MauiApp1"
+    BackgroundColor="#F5F5F5"
     Title="Weekly Stats">
 
     <Grid>
-        <Border
-            WidthRequest="400"
-            HeightRequest="760"
-            Stroke="Black"
-            StrokeThickness="3"
-            StrokeShape="RoundRectangle 35"
-            BackgroundColor="#F5F5F5"
-            HorizontalOptions="Center"
-            VerticalOptions="Center"
-            Padding="0">
+ 
 
             <Grid RowDefinitions="90,3,200,3,370,3,80">
 
@@ -38,132 +29,258 @@
                     Padding="20,18,20,10"
                     Spacing="22">
 
-                    <Label
-                        Text="Total Distance :             02.45 km"
-                        FontSize="20"
-                        FontAttributes="Bold"
-                        TextColor="Black" />
-
-                    <Label
-                        Text="Total Time :                    18.32 min"
-                        FontSize="20"
-                        FontAttributes="Bold"
-                        TextColor="Black" />
-
-                    <Label
-                        Text="Favorite Activities :       Run"
-                        FontSize="20"
-                        FontAttributes="Bold"
-                        TextColor="Black" />
-                </VerticalStackLayout>
-
-                <!-- Divider -->
-                <BoxView
-                    Grid.Row="3"
-                    HeightRequest="3"
-                    Color="Black"
-                    Margin="15,0,15,0" />
-
-                <!-- Weekly Progress -->
-                <VerticalStackLayout
-                    Grid.Row="4"
-                    Padding="20,18,20,10"
-                    Spacing="18">
-
-                    <Label
-                        Text="Weekly Progress"
-                        FontSize="24"
-                        FontAttributes="Bold"
-                        TextColor="Black" />
-
-                    <BoxView HeightRequest="30" Opacity="0"/>
-
-                    <!-- Fake Chart Area -->
-                    <Grid
-                        HeightRequest="190"
-                        RowDefinitions="*,Auto"
-                        ColumnDefinitions="Auto,*">
-
-                        <!-- Y labels -->
-                        <VerticalStackLayout
-                            Grid.Row="0"
-                            Grid.Column="0"
-                            Spacing="20"
-                            VerticalOptions="Fill"
-                            HorizontalOptions="Center"
-                            Margin="0,20,8,0">
-
-                            <Label Text="10 km" FontSize="14" TextColor="#666666" />
-                            <Label Text="8 km" FontSize="14" TextColor="#666666" />
-                            <Label Text="6 km" FontSize="14" TextColor="#666666" />
-                            <Label Text="2 km" FontSize="14" TextColor="#666666" />
-                            <Label Text="0" FontSize="14" TextColor="#666666" />
-                        </VerticalStackLayout>
-
-                        <!-- Chart -->
-                        <Grid
-                            Grid.Row="0"
+                    <!-- Total Distance -->
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Label
+                            Text="Total Distance :"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="Black" />
+                        <Label
+                            x:Name="TotalDistanceLabel"
                             Grid.Column="1"
-                            ColumnDefinitions="*,*,*,*,*,*,*"
-                            ColumnSpacing="12"
-                            Margin="0,0,0,0">
+                            Text="0.00 km"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="Black"
+                            HorizontalTextAlignment="End" />
+                    </Grid>
 
-                            <!-- Horizontal lines -->
-                            <BoxView Grid.Row="0" 
-                                     Grid.ColumnSpan="7" 
-                                     HeightRequest="1" 
-                                     Color="#DDDDDD" 
-                                     VerticalOptions="Start" />
-                            <BoxView Grid.Row="1" 
-                                     Grid.ColumnSpan="7" 
-                                     HeightRequest="1" 
-                                     Color="#DDDDDD" 
-                                     VerticalOptions="Start" />
-                            <BoxView Grid.Row="2" 
-                                     Grid.ColumnSpan="7" 
-                                     HeightRequest="1" 
-                                     Color="#DDDDDD" 
-                                     VerticalOptions="Start"/>
-                            <BoxView Grid.Row="3" 
-                                     Grid.ColumnSpan="7" 
-                                     HeightRequest="1" 
-                                     Color="#DDDDDD" 
-                                     VerticalOptions="Start" />
-                            <BoxView Grid.Row="4" 
-                                     Grid.ColumnSpan="7" 
-                                     HeightRequest="1" 
-                                     Color="#DDDDDD" 
-                                     VerticalOptions="End" />
-
-                            <!-- Bars -->
-                            <BoxView Grid.Column="0" Color="#5A84D6" WidthRequest="28" HeightRequest="95" VerticalOptions="End" HorizontalOptions="Center" CornerRadius="4" />
-                            <BoxView Grid.Column="1" Color="#5A84D6" WidthRequest="28" HeightRequest="35" VerticalOptions="End" HorizontalOptions="Center" CornerRadius="4" />
-                            <BoxView Grid.Column="2" Color="#5A84D6" WidthRequest="28" HeightRequest="25" VerticalOptions="End" HorizontalOptions="Center" CornerRadius="4" />
-                            <BoxView Grid.Column="3" Color="#5A84D6" WidthRequest="28" HeightRequest="95" VerticalOptions="End" HorizontalOptions="Center" CornerRadius="4" />
-                            <BoxView Grid.Column="4" Color="#5A84D6" WidthRequest="28" HeightRequest="140" VerticalOptions="End" HorizontalOptions="Center" CornerRadius="4" />
-                            <BoxView Grid.Column="5" Color="#5A84D6" WidthRequest="28" HeightRequest="110" VerticalOptions="End" HorizontalOptions="Center" CornerRadius="4" />
-                            <BoxView Grid.Column="6" Color="#5A84D6" WidthRequest="28" HeightRequest="25" VerticalOptions="End" HorizontalOptions="Center" CornerRadius="4" />
-                        </Grid>
-
-                        <!-- X labels -->
-                        <Grid
-                            Grid.Row="1"
+                    <!-- Total Time -->
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Label
+                            Text="Total Time :"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="Black" />
+                        <Label
+                            x:Name="TotalTimeLabel"
                             Grid.Column="1"
-                            ColumnDefinitions="*,*,*,*,*,*,*"
-                            ColumnSpacing="12"
-                            Margin="0,0,0,10">
+                            Text="00:00 min"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="Black"
+                            HorizontalTextAlignment="End" />
+                    </Grid>
 
-                            <Label Grid.Column="0" Text="M" FontSize="14" TextColor="#666666" HorizontalTextAlignment="Center" />
-                            <Label Grid.Column="1" Text="T" FontSize="14" TextColor="#666666" HorizontalTextAlignment="Center" />
-                            <Label Grid.Column="2" Text="W" FontSize="14" TextColor="#666666" HorizontalTextAlignment="Center" />
-                            <Label Grid.Column="3" Text="T" FontSize="14" TextColor="#666666" HorizontalTextAlignment="Center" />
-                            <Label Grid.Column="4" Text="F" FontSize="14" TextColor="#666666" HorizontalTextAlignment="Center" />
-                            <Label Grid.Column="5" Text="S" FontSize="14" TextColor="#666666" HorizontalTextAlignment="Center" />
-                            <Label Grid.Column="6" Text="S" FontSize="14" TextColor="#666666" HorizontalTextAlignment="Center" />
-                        </Grid>
+                    <!-- Favorite Activities -->
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Label
+                            Text="Favorite Activities :"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="Black" />
+                        <Label
+                            x:Name="FavoriteActivitiesLabel"
+                            Grid.Column="1"
+                            Text="None"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="Black"
+                            HorizontalTextAlignment="End" />
                     </Grid>
                 </VerticalStackLayout>
 
+            <!-- Divider -->
+            <BoxView
+                  Grid.Row="3"
+                  HeightRequest="3"
+                  Color="Black"
+                  Margin="15,0,15,0" />
+
+            <!-- Weekly Progress -->
+            <VerticalStackLayout
+                  Grid.Row="4"
+                  Padding="20,18,20,10"
+                  Spacing="18">
+
+            <Label
+                  Text="Weekly Progress"
+                  FontSize="24"
+                  FontAttributes="Bold"
+                  TextColor="Black" />
+
+            <Grid
+                  HeightRequest="250"
+                  ColumnDefinitions="60,*"
+                  RowDefinitions="*">
+
+            <!-- Left Y axis labels -->
+            <Grid
+                  Grid.Column="0"
+                  RowDefinitions="*,*,*,*,*"
+                  Margin="0,12,6,30">
+
+            <Label
+                x:Name="YLabelTop"
+                Grid.Row="0"
+                Text="10 km"
+                FontSize="14"
+                TextColor="#666666"
+                VerticalOptions="Start"
+                HorizontalTextAlignment="End" />
+
+            <Label
+                x:Name="YLabelMidHigh"
+                Grid.Row="1"
+                Text="8 km"
+                FontSize="14"
+                TextColor="#666666"
+                VerticalOptions="Center"
+                HorizontalTextAlignment="End" />
+
+            <Label
+                x:Name="YLabelMid"
+                Grid.Row="2"
+                Text="6 km"
+                FontSize="14"
+                TextColor="#666666"
+                VerticalOptions="Center"
+                HorizontalTextAlignment="End" />
+
+            <Label
+                x:Name="YLabelLow"
+                Grid.Row="3"
+                Text="2 km"
+                FontSize="14"
+                TextColor="#666666"
+                VerticalOptions="Center"
+                HorizontalTextAlignment="End" />
+
+            <Label
+                Grid.Row="4"
+                Text="0 km"
+                FontSize="14"
+                TextColor="#666666"
+                VerticalOptions="End"
+                HorizontalTextAlignment="End" />
+            </Grid>
+
+            <!-- Right chart area -->
+            <Grid
+                Grid.Column="1"
+                RowDefinitions="*,28"
+                Margin="0,0,0,0">
+
+            <!-- Plot area -->
+            <Grid
+                Grid.Row="0"
+                RowDefinitions="*,*,*,*,*"
+                ColumnDefinitions="*,*,*,*,*,*,*"
+                ColumnSpacing="10"
+                Margin="0,12,0,0">
+
+            <!-- horizontal guide lines -->
+                <BoxView Grid.Row="0" Grid.ColumnSpan="7" HeightRequest="1" Color="#D9D9D9" VerticalOptions="Start" />
+                <BoxView Grid.Row="1" Grid.ColumnSpan="7" HeightRequest="1" Color="#D9D9D9" VerticalOptions="Center" />
+                <BoxView Grid.Row="2" Grid.ColumnSpan="7" HeightRequest="1" Color="#D9D9D9" VerticalOptions="Center" />
+                <BoxView Grid.Row="3" Grid.ColumnSpan="7" HeightRequest="1" Color="#D9D9D9" VerticalOptions="Center" />
+                <BoxView Grid.Row="4" Grid.ColumnSpan="7" HeightRequest="1" Color="#BFBFBF" VerticalOptions="End" />
+
+            <!-- bars -->
+            <BoxView
+                x:Name="BarMon"
+                Grid.RowSpan="5"
+                Grid.Column="0"
+                WidthRequest="28"
+                HeightRequest="10"
+                CornerRadius="4"
+                Color="#5A84D6"
+                VerticalOptions="End"
+                HorizontalOptions="Center"
+                Margin="0,0,0,2" />
+
+            <BoxView
+                x:Name="BarTue"
+                Grid.RowSpan="5"
+                Grid.Column="1"
+                WidthRequest="28"
+                HeightRequest="10"
+                CornerRadius="4"
+                Color="#5A84D6"
+                VerticalOptions="End"
+                HorizontalOptions="Center"
+                Margin="0,0,0,2" />
+
+            <BoxView
+                x:Name="BarWed"
+                Grid.RowSpan="5"
+                Grid.Column="2"
+                WidthRequest="28"
+                HeightRequest="10"
+                CornerRadius="4"
+                Color="#5A84D6"
+                VerticalOptions="End"
+                HorizontalOptions="Center"
+                Margin="0,0,0,2" />
+
+            <BoxView
+                x:Name="BarThu"
+                Grid.RowSpan="5"
+                Grid.Column="3"
+                WidthRequest="28"
+                HeightRequest="10"
+                CornerRadius="4"
+                Color="#5A84D6"
+                VerticalOptions="End"
+                HorizontalOptions="Center"
+                Margin="0,0,0,2" />
+
+            <BoxView
+                x:Name="BarFri"
+                Grid.RowSpan="5"
+                Grid.Column="4"
+                WidthRequest="28"
+                HeightRequest="10"
+                CornerRadius="4"
+                Color="#5A84D6"
+                VerticalOptions="End"
+                HorizontalOptions="Center"
+                Margin="0,0,0,2" />
+
+            <BoxView
+                x:Name="BarSat"
+                Grid.RowSpan="5"
+                Grid.Column="5"
+                WidthRequest="28"
+                HeightRequest="10"
+                CornerRadius="4"
+                Color="#5A84D6"
+                VerticalOptions="End"
+                HorizontalOptions="Center"
+                Margin="0,0,0,2" />
+
+            <BoxView
+                x:Name="BarSun"
+                Grid.RowSpan="5"
+                Grid.Column="6"
+                WidthRequest="28"
+                HeightRequest="10"
+                CornerRadius="4"
+                Color="#5A84D6"
+                VerticalOptions="End"
+                HorizontalOptions="Center"
+                Margin="0,0,0,2" />
+            </Grid>
+
+            <!-- X labels -->
+            <Grid
+                Grid.Row="1"
+                ColumnDefinitions="*,*,*,*,*,*,*"
+                ColumnSpacing="10"
+                Margin="0,4,0,0">
+
+                                <Label Grid.Column="0" Text="Mon" FontSize="13" TextColor="#666666" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="1" Text="Tue" FontSize="13" TextColor="#666666" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="2" Text="Wed" FontSize="13" TextColor="#666666" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="3" Text="Thu" FontSize="13" TextColor="#666666" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="4" Text="Fri" FontSize="13" TextColor="#666666" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="5" Text="Sat" FontSize="13" TextColor="#666666" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="6" Text="Sun" FontSize="13" TextColor="#666666" HorizontalTextAlignment="Center" />
+                      </Grid>
+                  </Grid>
+                    </Grid>
+                </VerticalStackLayout>
                 <!-- Divider -->
                 <BoxView
                     Grid.Row="5"
@@ -224,6 +341,6 @@
                 </Grid>
 
             </Grid>
-        </Border>
+    
     </Grid>
 </ContentPage>

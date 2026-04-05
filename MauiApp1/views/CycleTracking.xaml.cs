@@ -1,5 +1,4 @@
 ﻿using System.Diagnostics;
-using System.Globalization;
 
 namespace MauiApp1;
 
@@ -12,6 +11,9 @@ public partial class CycleTracking : ContentPage
     public CycleTracking()
     {
         InitializeComponent();
+
+        DistanceLabel.Text = $"{WorkoutSessionData.RouteDistanceKm:F2} km";
+        MapImage.Source = WorkoutSessionData.RouteMapImage;
     }
 
     protected override void OnAppearing()
@@ -50,7 +52,7 @@ public partial class CycleTracking : ContentPage
     private void UpdateTimeLabel()
     {
         TimeSpan elapsed = _stopwatch.Elapsed;
-        TimeLabel.Text = $"{elapsed.Minutes:D2}:{elapsed.Seconds:D2}";
+        TimeLabel.Text = elapsed.ToString(@"mm\:ss");
     }
 
     private void StopUiTimer()
@@ -63,21 +65,20 @@ public partial class CycleTracking : ContentPage
         }
     }
 
-    private async void PauseButton_Clicked(object sender, EventArgs e)
+    private void PauseButton_Clicked(object sender, EventArgs e)
     {
-        if (_isPaused)
+        if (_stopwatch.IsRunning)
         {
-            _stopwatch.Start();
-            PauseButton.Text = "PAUSE";
+            _stopwatch.Stop();
+            _isPaused = true;
+            PauseButton.Text = "RESUME";
         }
         else
         {
-            _stopwatch.Stop();
-            PauseButton.Text = "CONTINUE";
+            _stopwatch.Start();
+            _isPaused = false;
+            PauseButton.Text = "PAUSE";
         }
-
-        _isPaused = !_isPaused;
-        await Task.CompletedTask;
     }
 
     private async void StopButton_Clicked(object sender, EventArgs e)
@@ -87,38 +88,24 @@ public partial class CycleTracking : ContentPage
 
         WorkoutSessionData.ActivityType = "Cycle";
         WorkoutSessionData.TimeSeconds = (int)_stopwatch.Elapsed.TotalSeconds;
-        WorkoutSessionData.TimeText = $"{_stopwatch.Elapsed.Minutes:D2}:{_stopwatch.Elapsed.Seconds:D2}";
-        WorkoutSessionData.DistanceText = "02.45 km";
-        WorkoutSessionData.AvgPaceText = "08.02 min/km";
-        WorkoutSessionData.DateText = DateTime.Now.ToString("MMM d, yyyy", System.Globalization.CultureInfo.InvariantCulture);
+        WorkoutSessionData.TimeText = _stopwatch.Elapsed.ToString(@"mm\:ss");
+        WorkoutSessionData.DistanceText = $"{WorkoutSessionData.RouteDistanceKm:F2} km";
+        WorkoutSessionData.DateText = DateTime.Now.ToString("dd/MM/yyyy");
 
         await Shell.Current.GoToAsync(nameof(CycleSummary));
     }
-
     private async void RunButton_Clicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Notice", "Please end the exercise first!", "OK");
+        await Shell.Current.GoToAsync("//RunMainPage");
     }
 
     private async void WalkButton_Clicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Notice", "Please end the exercise first!", "OK");
+        await Shell.Current.GoToAsync("//WalkMainPage");
     }
 
     private async void CycleButton_Clicked(object sender, EventArgs e)
     {
-        await DisplayAlert("Notice", "Please end the exercise first!", "OK");
-    }
-
-    private async void Profile_Clicked(object sender, EventArgs e)
-    {
-        await DisplayAlert("Notice", "Please end the exercise first!", "OK");
-    }
-
-    protected override void OnDisappearing()
-    {
-        base.OnDisappearing();
-        StopUiTimer();
-        _stopwatch.Stop();
+        await Shell.Current.GoToAsync("//CycleMainPage");
     }
 }

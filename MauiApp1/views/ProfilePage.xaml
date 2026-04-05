@@ -4,7 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:MauiApp1"
-    BackgroundColor="#DCDCDC"
+    BackgroundColor="#F5F5F5"
     Title="Profile">
 
     <ContentPage.Resources>
@@ -18,17 +18,7 @@
     </ContentPage.Resources>
 
     <Grid>
-        <Border
-            WidthRequest="400"
-            HeightRequest="760"
-            Stroke="Black"
-            StrokeThickness="3"
-            StrokeShape="RoundRectangle 35"
-            BackgroundColor="#F5F5F5"
-            HorizontalOptions="Center"
-            VerticalOptions="Center"
-            Padding="0">
-
+       
             <Grid RowDefinitions="90,3,*,3,80">
 
                 <!-- Header -->
@@ -196,31 +186,22 @@
                                 VerticalOptions="Center" />
                         </Grid>
 
-                        <!-- Personal Best -->
-                        <VerticalStackLayout Margin="0,25,0,0" Spacing="10">
-                            <Label
-                                Text="Personal Best"
-                                FontSize="22"
-                                FontAttributes="Bold" />
-
-                            <Label
-                                Text="Time : 18.32 min"
-                                FontSize="18"
-                                FontAttributes="Bold" />
-
-                            <Label
-                                Text="Distance : 02.45 km"
-                                FontSize="18"
-                                FontAttributes="Bold" />
-
-                            <Label
-                                Text="Avg pace : 08.02 min/km"
-                                FontSize="18"
-                                FontAttributes="Bold" />
-                        </VerticalStackLayout>
+                       
 
                         <!-- Buttons -->
                         <VerticalStackLayout Margin="0,25,0,0" Spacing="16">
+                            <Button
+                                x:Name="SaveProfileButton"
+                                Text="Save Profile"
+                                BackgroundColor="#8FD3FF"
+                                TextColor="Black"
+                                FontSize="20"
+                                FontAttributes="Bold"
+                                CornerRadius="28"
+                                BorderColor="Black"
+                                BorderWidth="2"
+                                HeightRequest="65"
+                                Clicked="SaveProfileButton_Clicked" />
 
                             <Button
                                 x:Name="HistoryButton"
@@ -312,6 +293,6 @@
                 </Grid>
 
             </Grid>
-        </Border>
+       
     </Grid>
 </ContentPage>

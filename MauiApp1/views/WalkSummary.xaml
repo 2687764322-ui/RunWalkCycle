@@ -4,21 +4,11 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
 	xmlns:local="clr-namespace:MauiApp1"
-    BackgroundColor="#DCDCDC"
+    BackgroundColor="#F5F5F5"
     Title="Activity Summary">
 
     <Grid>
-        <!-- 手机边框 -->
-        <Border
-            WidthRequest="400"
-            HeightRequest="760"
-            Stroke="Black"
-            StrokeThickness="3"
-            StrokeShape="RoundRectangle 35"
-            BackgroundColor="#F5F5F5"
-            HorizontalOptions="Center"
-            VerticalOptions="Center"
-            Padding="0">
+   
 
             <Grid RowDefinitions="90,3,55,240,260,3,85">
 
@@ -30,32 +20,33 @@
 
                 <!-- 分隔线 -->
                 <BoxView
-        Grid.Row="1"
-        HeightRequest="3"
-        Color="Black" />
+                 Grid.Row="1"
+                 HeightRequest="3"
+                 Color="Black" />
 
                 <!-- 完成标题 -->
                 <Label
-        Grid.Row="2"
-        Text="Run Completed !"
-        FontSize="20"
-        FontAttributes="Bold"
-        TextColor="Black"
-        HorizontalOptions="Center"
-        VerticalOptions="Center" />
+                 Grid.Row="2"
+                 Text="Run Completed !"
+                 FontSize="20"
+                 FontAttributes="Bold"
+                 TextColor="Black"
+                 HorizontalOptions="Center"
+                 VerticalOptions="Center" />
 
                 <!-- 地图图片 -->
                 <Image
-        Grid.Row="3"
-        Source="map2.png"
-        Aspect="AspectFit"
-        Margin="25,0,25,0" />
+                 x:Name="MapImage"
+                 Grid.Row="3"
+                 Source="map2.png"
+                 Aspect="AspectFit"
+                 Margin="25,0,25,0" />
 
                 <!-- 数据区 -->
                 <VerticalStackLayout
-        Grid.Row="4"
-        Padding="18,10,18,10"
-        Spacing="12">
+                 Grid.Row="4"
+                 Padding="18,10,18,10"
+                 Spacing="12">
 
 				     <Grid ColumnDefinitions="Auto,*">
 						<Label
@@ -76,79 +67,81 @@
 
                     <Grid ColumnDefinitions="Auto,*">
                         <Label
-                Text="Distance :"
-                FontSize="20"
-                FontAttributes="Bold"
-                TextColor="Black" />
+                        Text="Distance :"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="Black" />
                         <Label
-                Grid.Column="1"
-                Text="02.45 km"
-                FontSize="20"
-                FontAttributes="Bold"
-                TextColor="Black"
-                HorizontalTextAlignment="End" />
+                        x:Name="DistanceValueLabel"
+                        Grid.Column="1"
+                        Text="0.00 km"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="Black"
+                        HorizontalTextAlignment="End" />
                     </Grid>
 
                     <Grid ColumnDefinitions="Auto,*">
                         <Label
-                Text="Avg Pace :"
-                FontSize="20"
-                FontAttributes="Bold"
-                TextColor="Black" />
+                        Text="Avg Pace :"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="Black" />
                         <Label
-                Grid.Column="1"
-                Text="08.02 min/km"
-                FontSize="20"
-                FontAttributes="Bold"
-                TextColor="Black"
-                HorizontalTextAlignment="End" />
+                        x:Name="AvgPaceValueLabel"
+                        Grid.Column="1"
+                        Text="08.02 min/km"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="Black"
+                        HorizontalTextAlignment="End" />
                     </Grid>
 
                     <Grid ColumnDefinitions="Auto,*">
                         <Label
-                Text="Date :"
-                FontSize="20"
-                FontAttributes="Bold"
-                TextColor="Black" />
+                         Text="Date :"
+                         FontSize="20"
+                         FontAttributes="Bold"
+                         TextColor="Black" />
 						<Label
-                x:Name="DateValueLabel"
-                Grid.Column="1"
-                Text="Feb 5, 2026"
-                FontSize="20"
-                FontAttributes="Bold"
-                TextColor="Black"
-                HorizontalTextAlignment="End" />
+                         x:Name="DateValueLabel"
+                         Grid.Column="1"
+                         Text="Feb 5, 2026"
+                         FontSize="20"
+                         FontAttributes="Bold"
+                         TextColor="Black"
+                         HorizontalTextAlignment="End" />
                     </Grid>
 
                     <Button
-            x:Name="SaveButton"
-            Text="SAVE!"
-            BackgroundColor="#B9DBFF"
-            TextColor="Black"
-            FontSize="18"
-            FontAttributes="Bold"
-            CornerRadius="14"
-            HeightRequest="50"
-            WidthRequest="180"
-            HorizontalOptions="Center"
-            Margin="0,8,0,0"
-            Clicked="SaveButton_Clicked" />
+                     x:Name="SaveButton"
+                     Text="SAVE!"
+                     BackgroundColor="#B9DBFF"
+                     TextColor="Black"
+                     FontSize="18"
+                     FontAttributes="Bold"
+                     CornerRadius="14"
+                     HeightRequest="50"
+                     WidthRequest="180"
+                     HorizontalOptions="Center"
+                     Margin="0,8,0,0"
+                     Clicked="SaveButton_Clicked" />
                 </VerticalStackLayout>
 
-                <!-- 底部分隔线 -->
-                <BoxView
-        Grid.Row="5"
-        HeightRequest="3"
-        Color="Black" />
+            <!-- 底部分隔线 -->
+            <BoxView
+                 Grid.Row="5"
+                 HeightRequest="3"
+                 Color="Black" />
 
-                <!-- 底部导航 -->
-                <Grid
-        Grid.Row="6"
-        Padding="16,8,16,8"
-        ColumnDefinitions="*,*,*"
-        ColumnSpacing="10">
+            <!-- 底部导航 -->
+            <Grid
+            Grid.Row="6"
+            Padding="16,8,16,8"
+            ColumnDefinitions="*,*,*"
+            ColumnSpacing="10">
 
-                    <Button
+            <Button
             Grid.Column="0"
             Text="RUN"
             BackgroundColor="White"
@@ -161,7 +154,7 @@
             VerticalOptions="Center"
             Clicked="RunButton_Clicked" />
 
-                    <Button
+            <Button
             Grid.Column="1"
             Text="WALK"
             BackgroundColor="#B9DBFF"
@@ -174,7 +167,7 @@
             VerticalOptions="Center"
             Clicked="WalkButton_Clicked" />
 
-                    <Button
+            <Button
             Grid.Column="2"
             Text="CYCLE"
             BackgroundColor="White"
@@ -186,9 +179,9 @@
             HorizontalOptions="Center"
             VerticalOptions="Center"
             Clicked="CycleButton_Clicked" />
-                </Grid>
+            </Grid>
 
             </Grid>
-        </Border>
+       
     </Grid>
 </ContentPage>

@@ -9,12 +9,17 @@ public partial class HistoryPage : ContentPage
         InitializeComponent();
     }
 
-    protected override async void OnAppearing()
+    protected override void OnAppearing()
     {
         base.OnAppearing();
 
-        HistoryDatePicker.Date = DateTime.Now;
-        await LoadHistoryForDateAsync(HistoryDatePicker.Date);
+        MainThread.BeginInvokeOnMainThread(async () =>
+        {
+            await Task.Delay(150);
+
+            HistoryDatePicker.Date = DateTime.Today;
+            await LoadHistoryForDateAsync(DateTime.Today);
+        });
     }
 
     private async void HistoryDatePicker_DateSelected(object sender, DateChangedEventArgs e)
@@ -40,6 +45,14 @@ public partial class HistoryPage : ContentPage
         RunTimeLabel.Text = FormatSeconds(runSeconds);
         WalkTimeLabel.Text = FormatSeconds(walkSeconds);
         CycleTimeLabel.Text = FormatSeconds(cycleSeconds);
+
+        double runDistance = records.Where(r => r.ActivityType == "Run").Sum(r => r.DistanceKm);
+        double walkDistance = records.Where(r => r.ActivityType == "Walk").Sum(r => r.DistanceKm);
+        double cycleDistance = records.Where(r => r.ActivityType == "Cycle").Sum(r => r.DistanceKm);
+
+        RunDistanceLabel.Text = $"{runDistance:F2} km";
+        WalkDistanceLabel.Text = $"{walkDistance:F2} km";
+        CycleDistanceLabel.Text = $"{cycleDistance:F2} km";
     }
 
     private string FormatSeconds(int totalSeconds)

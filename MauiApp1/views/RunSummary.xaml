@@ -4,21 +4,11 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:MauiApp1"
-    BackgroundColor="#DCDCDC"
+    BackgroundColor="#F5F5F5"
     Title="Activity Summary">
 
     <Grid>
-        <!-- 手机边框 -->
-        <Border
-            WidthRequest="400"
-            HeightRequest="760"
-            Stroke="Black"
-            StrokeThickness="3"
-            StrokeShape="RoundRectangle 35"
-            BackgroundColor="#F5F5F5"
-            HorizontalOptions="Center"
-            VerticalOptions="Center"
-            Padding="0">
+        
 
             <Grid RowDefinitions="90,3,55,240,260,3,85">
 
@@ -46,6 +36,7 @@
 
     <!-- 地图图片 -->
     <Image
+        x:Name="MapImage"
         Grid.Row="3"
         Source="map2.png"
         Aspect="AspectFit"
@@ -81,6 +72,7 @@
                 FontAttributes="Bold"
                 TextColor="Black" />
             <Label
+                x:Name="DistanceValueLabel"
                 Grid.Column="1"
                 Text="02.45 km"
                 FontSize="20"
@@ -96,6 +88,7 @@
                 FontAttributes="Bold"
                 TextColor="Black" />
             <Label
+                x:Name="AvgPaceValueLabel"
                 Grid.Column="1"
                 Text="08.02 min/km"
                 FontSize="20"
@@ -189,6 +182,6 @@
     </Grid>
 
 </Grid>
-        </Border>
+        
     </Grid>
 </ContentPage>

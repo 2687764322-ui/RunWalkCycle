@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using MauiApp1.Services;
+using Plugin.LocalNotification;
 
 namespace MauiApp1
 {
@@ -11,6 +12,7 @@ namespace MauiApp1
 
             builder
                 .UseMauiApp<App>()
+                .UseLocalNotification()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

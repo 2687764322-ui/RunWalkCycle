@@ -4,57 +4,55 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:MauiApp1"
-    BackgroundColor="#DCDCDC"
+    BackgroundColor="#F5F5F5"
     Title="RunWalkCycle">
 
     <Grid>
-        <!-- 手机外框 -->
-        <Border
-            WidthRequest="400"
-            HeightRequest="760"
-            Stroke="Black"
-            StrokeThickness="3"
-            StrokeShape="RoundRectangle 35"
-            BackgroundColor="#F5F5F5"
-            HorizontalOptions="Center"
-            VerticalOptions="Center"
-            Padding="0">
+        
 
-            <!-- 固定分区 -->
-            <Grid RowDefinitions="90,3,320,260,3,90">
+            <Grid RowDefinitions="90,3,300,280,3,90">
 
-                <!-- 顶部 -->
                 <local:AppHeader
-                     Grid.Row="0"
-                     TitleText="Hello !" />
+                    Grid.Row="0"
+                    TitleText="Hello !" />
 
-                <!-- 分隔线1 -->
                 <BoxView
                     Grid.Row="1"
                     HeightRequest="3"
                     Color="Black" />
 
-                <!-- 图片区域 -->
                 <Image
+                    x:Name="RouteMapImage"
                     Grid.Row="2"
                     Source="map1.png"
-                    Aspect="AspectFill" />
+                    Aspect="AspectFit" />
 
-                <!-- 数据区域 -->
                 <VerticalStackLayout
                     Grid.Row="3"
                     Padding="18,18,18,10"
-                    Spacing="16">
+                    Spacing="14">
+
+                    <Label
+                        Text="Choose Route :"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="Black" />
+
+                    <Picker
+                        x:Name="RoutePicker"
+                        Title="Select a route"
+                        SelectedIndexChanged="RoutePicker_SelectedIndexChanged" />
 
                     <Grid ColumnDefinitions="Auto,*">
                         <Label
-                            Text="Time :"
+                            Text="Route :"
                             FontSize="20"
                             FontAttributes="Bold"
                             TextColor="Black" />
                         <Label
+                            x:Name="RouteNameLabel"
                             Grid.Column="1"
-                            Text="00.00 min"
+                            Text="Marina Bay Loop"
                             FontSize="20"
                             FontAttributes="Bold"
                             TextColor="Black"
@@ -68,23 +66,9 @@
                             FontAttributes="Bold"
                             TextColor="Black" />
                         <Label
+                            x:Name="DistanceLabel"
                             Grid.Column="1"
-                            Text="00.00 km"
-                            FontSize="20"
-                            FontAttributes="Bold"
-                            TextColor="Black"
-                            HorizontalTextAlignment="End" />
-                    </Grid>
-
-                    <Grid ColumnDefinitions="Auto,*">
-                        <Label
-                            Text="Avg Pace :"
-                            FontSize="20"
-                            FontAttributes="Bold"
-                            TextColor="Black" />
-                        <Label
-                            Grid.Column="1"
-                            Text="00.00 min/km"
+                            Text="3.50 km"
                             FontSize="20"
                             FontAttributes="Bold"
                             TextColor="Black"
@@ -102,17 +86,15 @@
                         HeightRequest="55"
                         WidthRequest="200"
                         HorizontalOptions="Center"
-                        Margin="0,8,0,0"
+                        Margin="0,12,0,0"
                         Clicked="StartButton_Clicked" />
                 </VerticalStackLayout>
 
-                <!-- 分隔线2 -->
                 <BoxView
                     Grid.Row="4"
                     HeightRequest="3"
                     Color="Black" />
 
-                <!-- 底部按钮 -->
                 <Grid
                     Grid.Row="5"
                     Padding="16,10,16,10"
@@ -160,6 +142,6 @@
                 </Grid>
 
             </Grid>
-        </Border>
+       
     </Grid>
 </ContentPage>
